@@ -21,25 +21,20 @@ typedef struct {
     ADSRState state;
 } Envelope;
 
+// Define a simple structure to map keys to frequencies
+typedef struct {
+    int key;
+    float frequency;
+} NoteMap;
+
 //------------------------------------------------------------------------------------
 // Module Functions Declaration
 //------------------------------------------------------------------------------------
 static void FillAudioBuffer(int i, float *buffer, float frequency, float envelopeValue,
                             float *audioTime);
+void HandleSynthInput(Envelope *env, float *frequency);
 static void UpdateEnvelope(Envelope *env);
 static void DrawADSRGraph(const Envelope *env, Rectangle bounds);
-
-//------------------------------------------------------------------------------------
-// Notes Declaration
-//------------------------------------------------------------------------------------
-static const float noteC4 = 261.626;
-static const float noteD4 = 293.665;
-static const float noteE4 = 329.628;
-static const float noteF4 = 349.228;
-static const float noteG4 = 349.228;
-static const float noteA4 = 440.000;
-static const float noteB4 = 493.883;
-static const float noteC5 = 523.251;
 
 //------------------------------------------------------------------------------------
 // Program main entry point
@@ -84,86 +79,7 @@ int main(void) {
     while (!WindowShouldClose()) {
         // Update
         //----------------------------------------------------------------------------------
-
-        if (IsKeyPressed(KEY_A)) {
-            frequency = noteC4;
-            env.state = ATTACK;
-        }
-
-        if (IsKeyReleased(KEY_A)) {
-            if (env.state != IDLE)
-                env.state = RELEASE;
-        }
-
-        if (IsKeyPressed(KEY_S)) {
-            frequency = noteD4;
-            env.state = ATTACK;
-        }
-
-        if (IsKeyReleased(KEY_S)) {
-            if (env.state != IDLE)
-                env.state = RELEASE;
-        }
-
-        if (IsKeyPressed(KEY_D)) {
-            frequency = noteE4;
-            env.state = ATTACK;
-        }
-
-        if (IsKeyReleased(KEY_D)) {
-            if (env.state != IDLE)
-                env.state = RELEASE;
-        }
-
-        if (IsKeyPressed(KEY_F)) {
-            frequency = noteF4;
-            env.state = ATTACK;
-        }
-
-        if (IsKeyReleased(KEY_F)) {
-            if (env.state != IDLE)
-                env.state = RELEASE;
-        }
-
-        if (IsKeyPressed(KEY_G)) {
-            frequency = noteG4;
-            env.state = ATTACK;
-        }
-
-        if (IsKeyReleased(KEY_G)) {
-            if (env.state != IDLE)
-                env.state = RELEASE;
-        }
-
-        if (IsKeyPressed(KEY_H)) {
-            frequency = noteA4;
-            env.state = ATTACK;
-        }
-
-        if (IsKeyReleased(KEY_H)) {
-            if (env.state != IDLE)
-                env.state = RELEASE;
-        }
-
-        if (IsKeyPressed(KEY_J)) {
-            frequency = noteB4;
-            env.state = ATTACK;
-        }
-
-        if (IsKeyReleased(KEY_J)) {
-            if (env.state != IDLE)
-                env.state = RELEASE;
-        }
-
-        if (IsKeyPressed(KEY_K)) {
-            frequency = noteC5;
-            env.state = ATTACK;
-        }
-
-        if (IsKeyReleased(KEY_K)) {
-            if (env.state != IDLE)
-                env.state = RELEASE;
-        }
+        HandleSynthInput(&env, &frequency);
 
         if (IsAudioStreamProcessed(stream)) {
 
@@ -267,6 +183,23 @@ static void UpdateEnvelope(Envelope *env) {
 
     default:
         break;
+    }
+}
+
+void HandleSynthInput(Envelope *env, float *frequency) {
+    static const NoteMap notes[] = {{KEY_A, 261.63f}, {KEY_S, 293.66f}, {KEY_D, 329.63f},
+                                    {KEY_F, 349.23f}, {KEY_G, 392.00f}, {KEY_H, 440.00f},
+                                    {KEY_J, 493.88f}, {KEY_K, 523.25f}};
+
+    for (int i = 0; i < 8; i++) {
+        if (IsKeyPressed(notes[i].key)) {
+            *frequency = notes[i].frequency;
+            env->state = ATTACK;
+        }
+        if (IsKeyReleased(notes[i].key) && *frequency == notes[i].frequency) {
+            if (env->state != IDLE)
+                env->state = RELEASE;
+        }
     }
 }
 
