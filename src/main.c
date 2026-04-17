@@ -173,6 +173,10 @@ static void UpdateEnvelope(Envelope *env) {
         break;
 
     case RELEASE:
+        if (env->sustainLevel == 0.0f) {
+            env->currentValue = 0.0f;
+            break;
+        }
         env->currentValue -= (env->sustainLevel / env->releaseTime) * sampleTime;
         if (env->currentValue <= 0.001f) // Use a small threshold to avoid infinite tail
         {
@@ -194,11 +198,11 @@ void HandleSynthInput(Envelope *env, float *frequency) {
     for (int i = 0; i < 8; i++) {
         if (IsKeyPressed(notes[i].key)) {
             *frequency = notes[i].frequency;
+            env->currentValue = 0.0f;
             env->state = ATTACK;
         }
         if (IsKeyReleased(notes[i].key) && *frequency == notes[i].frequency) {
-            if (env->state != IDLE)
-                env->state = RELEASE;
+            if (env->state != IDLE) env->state = RELEASE;
         }
     }
 }
