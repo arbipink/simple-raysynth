@@ -1,4 +1,4 @@
-### It's not finished yet
+# It's not finished yet
 
 ## Setup
 1. cd to wherever you want
@@ -19,5 +19,5 @@ make
 make run
 ```
 
-# Remember
+### Remember
 this is just something that I do because I'm bored, instead of raylib you should use other library/frameworks to create a synth (JUCE, iplug2, etc.)
