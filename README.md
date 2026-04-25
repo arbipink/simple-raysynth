@@ -1,6 +1,7 @@
 # It's not finished yet
 
 ## Setup
+0. I assume you have install all raylib dependency
 1. cd to wherever you want
 2. git clone with this command
 ```bash
@@ -8,7 +9,7 @@ git clone --recurse-submodule https://github.com/arbipink/simple-raysynth.git
 ```
 3. build raylib
 ```
-make -C /lib/raylib/src
+make -C lib/raylib/src
 ```
 4. build the code
 ```
