@@ -1,7 +1,7 @@
 # It's not finished yet
 
 ## Setup
-0. I assume you have install all raylib dependency
+0. I assume you have install everything that is needed to build raylib
 1. cd to wherever you want
 2. git clone with this command
 ```bash
